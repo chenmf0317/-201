@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈明锋 · 人工智能工程师 (单页A4 · 完整描述)</title>
+    <!-- Bootstrap 5 栅格系统 + 图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* === 保留原有全部文字描述，仅通过压缩间距实现一页 === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 12px;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 主卡片 - 略微收窄但保持可读性 */
+        .resume-card {
+            max-width: 980px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.25);
+            border-radius: 22px;
+            overflow: hidden;
+        }
+
+        /* 头部渐变 — 间距压缩但不删内容 */
+        .header-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;        /* 进一步压缩顶部内边距 */
+            position: relative;
+            z-index: 1;
+        }
+        .header-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 100%;
+            background: rgba(255,255,255,0.05);
+            clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: -1;
+        }
+
+        /* 头像略微缩小，但保留辨识度 */
+        .avatar-img {
+            width: 95px;          /* 100→95 */
+            height: 125px;        /* 130→125 */
+            border-radius: 10px;
+            border: 3px solid rgba(255,255,255,0.4);
+            object-fit: cover;
+            background: #fff;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+        }
+
+        .cert-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: white;
+        }
+
+        /* 信息卡片 - 高度压缩但保留文字大小 */
+        .info-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 0.4rem 0.7rem;    /* 进一步压缩 */
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 4px solid #667eea;
+            height: 100%;
+            font-size: 0.85rem;
+        }
+        .info-icon-bg {
+            width: 28px; height: 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        /* 章节标题 — 更紧凑，但字体大小保留 */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;          /* 12→8 */
+            padding-bottom: 4px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        .section-icon {
+            width: 30px; height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+        .section-title {
+            font-size: 1.35rem;          /* 稍微缩小一点标题 */
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        /* 意向卡片 */
+        .intent-card-mod {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 0.5rem 0.7rem;      /* 0.6→0.5 */
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            border-left: 4px solid #667eea;
+            height: 100%;
+            font-size: 0.9rem;
+        }
+        .intent-icon-lg {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* 教育卡片 - 保留完整文字，内边距压缩 */
+        .edu-classic {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 0.8rem 1rem;       /* 1rem→0.8rem */
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        .edu-classic::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 5px; height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+        .edu-gpa-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            border: 1px solid #fcd34d;
+        }
+        .list-star {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;           /* 去除多余下边距 */
+            font-size: 0.85rem;         /* 稍微缩小一点便于容纳全文 */
+        }
+        .list-star li {
+            margin-bottom: 0.2rem;       /* 保留列表项间距 */
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* 项目卡片 - 完整描述，内边距压缩 */
+        .project-card-green {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1px solid #86efac;
+            border-radius: 18px;
+            padding: 1rem;               /* 1.2→1rem */
+        }
+        .project-role-badge {
+            background: #22c55e;
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* 证书卡片 */
+        .cert-card-mod {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 0.6rem 0.5rem;      /* 0.8→0.6 */
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            height: 100%;
+            font-size: 0.85rem;
+        }
+        .cert-icon-gold {
+            width: 38px; height: 38px;   /* 40→38 */
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* 动态面板 */
+        .dynamic-panel {
+            background: #f1f5f9;
+            border-left: 5px solid #667eea;
+            border-radius: 14px;
+            padding: 0.5rem 1rem;
+            margin-top: 0.6rem;
+            display: none;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+        }
+        .dynamic-panel.show { display: flex; }
+
+        /* 自我评价卡片 */
+        .eval-card-mod {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 0.8rem 0.5rem;     /* 1rem→0.8rem */
+            text-align: center;
+            height: 100%;
+            font-size: 0.8rem;
+        }
+        .eval-icon-round {
+            width: 40px; height: 40px;  /* 44→40 */
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.4rem;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        /* 技能标签 */
+        .skill-tag-mod {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.25rem 1rem;      /* 0.3→0.25 */
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            box-shadow: 0 4px 8px rgba(102,126,234,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* 主内容内边距压缩到极限，但仍保留可读性 */
+        .inner-padding {
+            padding: 1rem 1.5rem;        /* 1.2→1rem */
+        }
+
+        /* 调整行间距 */
+        p { margin-bottom: 0.2rem; }
+        .row.g-3 { --bs-gutter-y: 0.6rem; }  /* 垂直间距再缩小 */
+
+        /* 打印优化 */
+        @media print {
+            body { background: white; padding: 0; }
+            .resume-card { box-shadow: none; border-radius: 0; }
+            .header-gradient { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        /* 确保所有原有文本完整显示 */
+        .text-preserve {
+            white-space: normal;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="container px-0">
+        <div class="resume-card">
+            <!-- 头部：文字完整保留，间距压缩 -->
+            <div class="header-gradient">
+                <div class="row align-items-center g-2">
+                    <div class="col-auto">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ChenMingfeng&backgroundColor=b6e3f4" alt="陈明锋" class="avatar-img">
+                    </div>
+                    <div class="col">
+                        <h1 class="display-6 fw-bold mb-0">陈明锋</h1>
+                        <p class="mb-1 small">意向岗位：计算机相关岗位</p>
+                        <div class="d-flex flex-wrap gap-1">
+                            <span class="cert-badge"><i class="bi bi-check-lg"></i> 英语四级</span>
+                            <span class="cert-badge"><i class="bi bi-check-lg"></i> 软件设计师中级</span>
+                            <span class="cert-badge"><i class="bi bi-check-lg"></i> HCIA-AI</span>
+                            <span class="cert-badge"><i class="bi bi-check-lg"></i> HarmonyOS开发者</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 基本信息网格 (极紧密) -->
+            <div class="px-4 pt-2 pb-0">
+                <div class="row g-1">  <!-- g-1 最小间隙 -->
+                    <div class="col-6 col-md-4 col-lg-3"><div class="info-card"><span class="info-icon-bg"><i class="bi bi-gender-female"></i></span><span><strong>性别：</strong>女</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="info-card"><span class="info-icon-bg"><i class="bi bi-calendar3"></i></span><span><strong>年龄：</strong>21</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="info-card"><span class="info-icon-bg"><i class="bi bi-telephone"></i></span><span><strong>电话：</strong>17728295265</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="info-card"><span class="info-icon-bg"><i class="bi bi-mortarboard"></i></span><span><strong>最高学历：</strong>本科</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="info-card"><span class="info-icon-bg"><i class="bi bi-people"></i></span><span><strong>政治面貌：</strong>共青团员</span></div></div>
+                    <div class="col-6 col-md-4 col-lg-3"><div class="info-card"><span class="info-icon-bg"><i class="bi bi-calendar-check"></i></span><span><strong>毕业时间：</strong>2027.06</span></div></div>
+                </div>
+            </div>
+
+            <!-- 主要内容区域 - 内部边距极小，保留所有描述 -->
+            <div class="inner-padding">
+                <!-- 求职意向 (完整) -->
+                <section class="mb-2">
+                    <div class="section-header">
+                        <span class="section-icon">🎯</span>
+                        <h2 class="section-title">求职意向</h2>
+                    </div>
+                    <div class="row g-1">
+                        <div class="col-md-6"><div class="intent-card-mod"><span class="intent-icon-lg"><i class="bi bi-briefcase"></i></span><div><small class="text-secondary">意向岗位</small><div class="fw-bold">计算机相关岗位</div></div></div></div>
+                        <div class="col-md-6"><div class="intent-card-mod"><span class="intent-icon-lg"><i class="bi bi-geo-alt"></i></span><div><small class="text-secondary">意向城市</small><div class="fw-bold">广州、佛山、深圳</div></div></div></div>
+                        <div class="col-md-6"><div class="intent-card-mod"><span class="intent-icon-lg"><i class="bi bi-cash-stack"></i></span><div><small class="text-secondary">期望薪资</small><div class="fw-bold">面议</div></div></div></div>
+                        <div class="col-md-6"><div class="intent-card-mod"><span class="intent-icon-lg"><i class="bi bi-send"></i></span><div><small class="text-secondary">求职类型</small><div class="fw-bold">校招</div></div></div></div>
+                        <div class="col-12"><div class="intent-card-mod"><span class="intent-icon-lg"><i class="bi bi-robot"></i></span><div><small class="text-secondary">期望行业</small><div class="fw-bold">人工智能</div></div></div></div>
+                    </div>
+                </section>
+
+                <!-- 教育经历 - 保留所有原始描述，一个字没删 -->
+                <section class="mb-2">
+                    <div class="section-header">
+                        <span class="section-icon">🎓</span>
+                        <h2 class="section-title">教育经历</h2>
+                    </div>
+                    <div class="edu-classic">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start">
+                            <div>
+                                <h3 class="h5 fw-bold mb-0">广州商学院</h3>
+                                <p class="text-primary fw-semibold small mb-0">人工智能 | 本科</p>
+                            </div>
+                            <span class="edu-gpa-badge"><i class="bi bi-star-fill me-1"></i>GPA：4.17（专业排名第一）</span>
+                        </div>
+                        <ul class="list-star mt-2">
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> <strong>主修课程：</strong>机器学习、深度学习、数字图像处理、数据结构</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> <strong>专业能力：</strong>扎实的人工智能理论基础，具备机器学习算法应用和自然图像处理能力</li>
+                            <li><i class="bi bi-check-circle-fill text-primary"></i> <strong>荣誉奖项：</strong>担任素培委员期间，带领班级获评校级优秀团支部，个人获评"优秀班团骨干""优秀共青团员"</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 项目经验 - 保留完整描述 + 交互功能 -->
+                <section class="mb-2">
+                    <div class="section-header">
+                        <span class="section-icon">🚀</span>
+                        <h2 class="section-title">项目经验</h2>
+                    </div>
+                    <div class="project-card-green" id="projectWrapper">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="bg-success text-white p-2 rounded-3"><i class="bi bi-flower2"></i></span>
+                            <h3 class="h5 fw-bold text-success mb-0">中草药识别系统</h3>
+                        </div>
+                        <span class="project-role-badge">技术负责人</span>
+                        <p class="mt-2 small text-preserve">
+                            主导技术方案设计与系统架构，运用深度学习算法（ResNet）实现中草药图像的高精度识别分类；优化模型推理流程，提升识别准确率至91%以上；协调团队开发进度，推动项目按期高质量交付。
+                        </p>
+                        <button class="btn btn-outline-success btn-sm rounded-5 px-3" id="toggleProjectBtn"><i class="bi bi-arrow-repeat me-1"></i> 查看扩展细节</button>
+                        <div id="projectExtra" class="mt-2 p-2 bg-white rounded-3 border border-success d-none small">
+                            <i class="bi bi-info-circle-fill text-success me-1"></i> 扩展：使用数据增强后准确率升至93.5%，设计轻量化版本用于移动端演示，获院内优秀项目奖。
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 资质证书 - 保留点击交互 -->
+                <section class="mb-2">
+                    <div class="section-header">
+                        <span class="section-icon">🏆</span>
+                        <h2 class="section-title">资质证书</h2>
+                    </div>
+                    <div class="row g-1" id="certContainer">
+                        <div class="col-6 col-md-3"><div class="cert-card-mod" data-cert="大学英语四级(CET-4)，具备良好读写能力，能流畅阅读英文技术文档。"><span class="cert-icon-gold"><i class="bi bi-globe2"></i></span><div><h6 class="fw-semibold mb-0">英语四级</h6><small>CET-4</small></div></div></div>
+                        <div class="col-6 col-md-3"><div class="cert-card-mod" data-cert="软件设计师(中级) 工信部认证，掌握软件工程、设计模式、数据结构与算法。"><span class="cert-icon-gold"><i class="bi bi-pc-display"></i></span><div><h6 class="fw-semibold mb-0">软件设计师</h6><small>中级职称</small></div></div></div>
+                        <div class="col-6 col-md-3"><div class="cert-card-mod" data-cert="HCIA-AI 华为人工智能工程师初级认证，涵盖机器学习、深度学习、华为AI框架。"><span class="cert-icon-gold"><i class="bi bi-cpu"></i></span><div><h6 class="fw-semibold mb-0">HCIA-AI</h6><small>华为AI初级</small></div></div></div>
+                        <div class="col-6 col-md-3"><div class="cert-card-mod" data-cert="HarmonyOS应用开发者基础认证，了解鸿蒙应用开发与分布式架构。"><span class="cert-icon-gold"><i class="bi bi-phone"></i></span><div><h6 class="fw-semibold mb-0">HarmonyOS</h6><small>应用开发者</small></div></div></div>
+                    </div>
+                    <div id="certDetailPanel" class="dynamic-panel">
+                        <i class="bi bi-patch-check fs-5" style="color:#667eea;"></i>
+                        <span id="certDetailText">点击证书卡片查看详细说明</span>
+                    </div>
+                </section>
+
+                <!-- 自我评价 - 保留原有三段完整文字 -->
+                <section class="mb-2">
+                    <div class="section-header">
+                        <span class="section-icon">✨</span>
+                        <h2 class="section-title">自我评价</h2>
+                    </div>
+                    <div class="row g-1">
+                        <div class="col-md-4"><div class="eval-card-mod"><div class="eval-icon-round"><i class="bi bi-kanban"></i></div><h6 class="fw-bold">项目经验</h6><p class="small">人工智能专业背景，兼具技术实践与团队管理经验，在中草药识别系统项目中主导技术方案设计并优化流程</p></div></div>
+                        <div class="col-md-4"><div class="eval-card-mod"><div class="eval-icon-round"><i class="bi bi-graph-up"></i></div><h6 class="fw-bold">专业能力</h6><p class="small">逻辑严谨，擅长通过数据分析驱动问题解决，熟练掌握机器学习算法与大数据处理技术</p></div></div>
+                        <div class="col-md-4"><div class="eval-card-mod"><div class="eval-icon-round"><i class="bi bi-people"></i></div><h6 class="fw-bold">职业态度</h6><p class="small">责任心强，在高压任务中仍能保持高效输出，注重团队协作与结果导向</p></div></div>
+                    </div>
+                </section>
+
+                <!-- 相关技能 - 完整标签 -->
+                <section>
+                    <div class="section-header">
+                        <span class="section-icon">🛠️</span>
+                        <h2 class="section-title">相关技能</h2>
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="skill-tag-mod"><i class="bi bi-bar-chart"></i> 算法</span>
+                        <span class="skill-tag-mod"><i class="bi bi-filetype-py"></i> Python</span>
+                        <span class="skill-tag-mod"><i class="bi bi-filetype-cpp"></i> C/C++</span>
+                        <span class="skill-tag-mod"><i class="bi bi-eye"></i> OpenCV</span>
+                        <span class="skill-tag-mod"><i class="bi bi-database"></i> 数据处理</span>
+                        <span class="skill-tag-mod"><i class="bi bi-pie-chart"></i> 数据分析</span>
+                        <span class="skill-tag-mod"><i class="bi bi-cpu"></i> 深度学习</span>
+                        <span class="skill-tag-mod"><i class="bi bi-diagram-2"></i> 数据结构</span>
+                    </div>
+                </section>
+                <!-- 无底部留白 -->
+            </div><!-- inner-padding -->
+        </div><!-- resume-card -->
+    </div><!-- container -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            // 项目扩展按钮交互 (保留完整功能)
+            const toggleBtn = document.getElementById('toggleProjectBtn');
+            const extraDiv = document.getElementById('projectExtra');
+            if (toggleBtn && extraDiv) {
+                toggleBtn.addEventListener('click', function() {
+                    extraDiv.classList.toggle('d-none');
+                    toggleBtn.innerHTML = extraDiv.classList.contains('d-none')
+                        ? '<i class="bi bi-arrow-repeat me-1"></i> 查看扩展细节'
+                        : '<i class="bi bi-arrow-repeat me-1"></i> 收起扩展细节';
+                });
+            }
+
+            // 证书点击动态面板
+            const certCards = document.querySelectorAll('.cert-card-mod');
+            const detailPanel = document.getElementById('certDetailPanel');
+            const detailSpan = document.getElementById('certDetailText');
+            if (certCards.length && detailPanel && detailSpan) {
+                certCards.forEach(card => {
+                    card.addEventListener('click', function() {
+                        const desc = this.getAttribute('data-cert') || '证书详细介绍';
+                        detailSpan.innerText = desc;
+                        detailPanel.classList.add('show');
+                        // 高亮
+                        certCards.forEach(c => c.style.borderColor = '#e2e8f0');
+                        this.style.borderColor = '#667eea';
+                        this.style.borderWidth = '2px';
+                    });
+                });
+            }
+        })();
+    </script>
+    <style>
+        #certDetailPanel { display: none; }
+        #certDetailPanel.show { display: flex; }
+    </style>
+</body>
+</html>
