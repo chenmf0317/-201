@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈明锋 - 人工智能工程师简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .resume {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        /* 头部区域 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background: rgba(255,255,255,0.05);
+            clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .avatar {
+            width: 130px;
+            height: 170px;
+            border-radius: 12px;
+            border: 4px solid rgba(255,255,255,0.4);
+            object-fit: cover;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .header-content {
+            flex: 1;
+            z-index: 1;
+        }
+
+        .header-content h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .header-content .target {
+            font-size: 20px;
+            opacity: 0.95;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-content .target::before {
+            content: '';
+            width: 40px;
+            height: 2px;
+            background: rgba(255,255,255,0.6);
+        }
+
+        /* 资质证书标签 */
+        .cert-badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cert-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cert-badge::before {
+            content: '✓';
+            font-weight: bold;
+        }
+
+        /* 基本信息网格 */
+        .basic-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 30px 40px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            min-width: 75px;
+            font-weight: 600;
+        }
+
+        .info-item span {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* 内容区域 */
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        /* 求职意向 */
+        .intent-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .intent-card {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .intent-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .intent-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .intent-content {
+            flex: 1;
+        }
+
+        .intent-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .intent-value {
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* 教育经历 */
+        .edu-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .edu-main h3 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .edu-major {
+            color: #667eea;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .edu-time {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .edu-gpa {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border: 1px solid #fcd34d;
+        }
+
+        .edu-gpa::before {
+            content: '★';
+            color: #f59e0b;
+        }
+
+        .edu-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .edu-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .edu-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+        }
+
+        /* 项目经验 */
+        .project-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .project-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #166534;
+        }
+
+        .project-role {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .project-desc {
+            color: #166534;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* 自我评价 */
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .eval-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eval-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .eval-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .eval-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin: 0 auto 15px;
+        }
+
+        .eval-title {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .eval-text {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* 技能标签 */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: default;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 证书区域 */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .cert-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            border-color: #667eea;
+            background: #f1f5f9;
+        }
+
+        .cert-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .cert-content h4 {
+            color: #1e293b;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .cert-content p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .basic-info {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .intent-grid,
+            .eval-grid,
+            .certs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .edu-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .content {
+                padding: 25px;
+            }
+        }
+
+        /* 打印优化 */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .resume {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .skill-tag,
+            .eval-card,
+            .intent-card {
+                break-inside: avoid;
+            }
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- 头部 -->
+        <header class="header">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=ChenMingfeng&backgroundColor=b6e3f4" alt="陈明锋" class="avatar">
+            <div class="header-content">
+                <h1>陈明锋</h1>
+                <p class="target">意向岗位：计算机相关岗位</p>
+                <div class="cert-badges">
+                    <span class="cert-badge">英语四级</span>
+                    <span class="cert-badge">软件设计师中级</span>
+                    <span class="cert-badge">HCIA-AI</span>
+                    <span class="cert-badge">HarmonyOS开发者</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 基本信息 -->
+        <div class="basic-info">
+            <div class="info-item">
+                <strong>性别：</strong>
+                <span>女</span>
+            </div>
+            <div class="info-item">
+                <strong>年龄：</strong>
+                <span>21</span>
+            </div>
+            <div class="info-item">
+                <strong>电话：</strong>
+                <span>17728295265</span>
+            </div>
+            <div class="info-item">
+                <strong>最高学历：</strong>
+                <span>本科</span>
+            </div>
+            <div class="info-item">
+                <strong>政治面貌：</strong>
+                <span>共青团员</span>
+            </div>
+            <div class="info-item">
+                <strong>毕业时间：</strong>
+                <span>2027.06</span>
+            </div>
+        </div>
+
+        <!-- 主要内容 -->
+        <div class="content">
+            <!-- 求职意向 -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🎯</div>
+                    <h2 class="section-title">求职意向</h2>
+                </div>
+                <div class="intent-grid">
+                    <div class="intent-card">
+                        <div class="intent-icon">💼</div>
+                        <div class="intent-content">
+                            <div class="intent-label">意向岗位</div>
+                            <div class="intent-value">计算机相关岗位</div>
+                        </div>
+                    </div>
+                    <div class="intent-card">
+                        <div class="intent-icon">📍</div>
+                        <div class="intent-content">
+                            <div class="intent-label">意向城市</div>
+                            <div class="intent-value">广州、佛山、深圳</div>
+                        </div>
+                    </div>
+                    <div class="intent-card">
+                        <div class="intent-icon">💰</div>
+                        <div class="intent-content">
+                            <div class="intent-label">期望薪资</div>
+                            <div class="intent-value">面议</div>
+                        </div>
+                    </div>
+                    <div class="intent-card">
+                        <div class="intent-icon">🎓</div>
+                        <div class="intent-content">
+                            <div class="intent-label">求职类型</div>
+                            <div class="intent-value">校招</div>
+                        </div>
+                    </div>
+                    <div class="intent-card" style="grid-column: span 2;">
+                        <div class="intent-icon">🤖</div>
+                        <div class="intent-content">
+                            <div class="intent-label">期望行业</div>
+                            <div class="intent-value">人工智能</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 教育经历 -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🎓</div>
+                    <h2 class="section-title">教育经历</h2>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <div class="edu-main">
+                            <h3>广州商学院</h3>
+                            <div class="edu-major">人工智能 | 本科</div>
+                        </div>
+                        <div class="edu-time">2023.9 - 2027.6</div>
+                    </div>
+                    <div class="edu-gpa">GPA：4.17（专业排名第一）</div>
+                    <ul class="edu-list">
+                        <li><strong>主修课程：</strong>机器学习、深度学习、数字图像处理、数据结构</li>
+                        <li><strong>专业能力：</strong>扎实的人工智能理论基础，具备机器学习算法应用和自然图像处理能力</li>
+                        <li><strong>荣誉奖项：</strong>担任素培委员期间，带领班级获评校级优秀团支部，个人获评"优秀班团骨干""优秀共青团员"</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 项目经验 -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🚀</div>
+                    <h2 class="section-title">项目经验</h2>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-icon">🌿</div>
+                        <h3 class="project-title">中草药识别系统</h3>
+                    </div>
+                    <span class="project-role">技术负责人</span>
+                    <p class="project-desc">
+                        主导技术方案设计与系统架构，运用深度学习算法（ResNet）实现中草药图像的高精度识别分类；
+                        优化模型推理流程，提升识别准确率至91%以上；协调团队开发进度，推动项目按期高质量交付。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 资质证书 -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🏆</div>
+                    <h2 class="section-title">资质证书</h2>
+                </div>
+                <div class="certs-grid">
+                    <div class="cert-card">
+                        <div class="cert-icon">🌐</div>
+                        <div class="cert-content">
+                            <h4>大学英语四级</h4>
+                            <p>CET-4</p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">💻</div>
+                        <div class="cert-content">
+                            <h4>软件设计师</h4>
+                            <p>中级职称 | 工信部认证</p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">🧠</div>
+                        <div class="cert-content">
+                            <h4>HCIA-AI</h4>
+                            <p>华为人工智能工程师初级认证</p>
+                        </div>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-icon">📱</div>
+                        <div class="cert-content">
+                            <h4>HarmonyOS应用开发者</h4>
+                            <p>华为鸿蒙应用开发基础认证</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 自我评价 -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">✨</div>
+                    <h2 class="section-title">自我评价</h2>
+                </div>
+                <div class="eval-grid">
+                    <div class="eval-card">
+                        <div class="eval-icon">💼</div>
+                        <div class="eval-title">项目经验</div>
+                        <div class="eval-text">人工智能专业背景，兼具技术实践与团队管理经验，在中草药识别系统项目中主导技术方案设计并优化流程</div>
+                    </div>
+                    <div class="eval-card">
+                        <div class="eval-icon">🎯</div>
+                        <div class="eval-title">专业能力</div>
+                        <div class="eval-text">逻辑严谨，擅长通过数据分析驱动问题解决，熟练掌握机器学习算法与大数据处理技术</div>
+                    </div>
+                    <div class="eval-card">
+                        <div class="eval-icon">🤝</div>
+                        <div class="eval-title">职业态度</div>
+                        <div class="eval-text">责任心强，在高压任务中仍能保持高效输出，注重团队协作与结果导向</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 相关技能 -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-icon">🛠️</div>
+                    <h2 class="section-title">相关技能</h2>
+                </div>
+                <div class="skills-container">
+                    <span class="skill-tag">算法</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">C/C++</span>
+                    <span class="skill-tag">OpenCV</span>
+                    <span class="skill-tag">数据处理</span>
+                    <span class="skill-tag">数据分析</span>
+                    <span class="skill-tag">深度学习</span>
+                    <span class="skill-tag">数据结构</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
